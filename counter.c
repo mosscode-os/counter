@@ -17,10 +17,9 @@ static void store(void)
 {
     mc_kv_set("count", &s_count, sizeof(s_count));
     if (s_count != 0 && s_count % 10 == 0) {
-        char msg[48] = "Zählerstand ";
+        char msg[64];
         char num[12];
-        mc_strlcat(msg, mc_itoa(s_count, num), sizeof(msg));
-        mc_strlcat(msg, " erreicht", sizeof(msg));
+        mc_text_fmt(msg, sizeof(msg), mc_tr("reached"), mc_itoa(s_count, num));
         mc_notify(msg);
     }
 }
@@ -31,15 +30,15 @@ MC_APP_MAIN
         s_count = 0;
     }
 
-    mc_err_t err = mc_ui_add(MC_UI_ROOT, MC_UI_HEADING, "Zähler", 0);
+    mc_err_t err = mc_ui_add(MC_UI_ROOT, MC_UI_HEADING, mc_tr("title"), 0);
     if (err != MC_OK) {
         return err == MC_ERR_NOT_SUPPORTED ? MC_OK : err;
     }
-    mc_ui_add(MC_UI_ROOT, MC_UI_TEXT, "Läuft als WebAssembly in der Sandbox.", 0);
+    mc_ui_add(MC_UI_ROOT, MC_UI_TEXT, mc_tr("sub"), 0);
     mc_ui_add(MC_UI_ROOT, MC_UI_BIG, "", &s_number);
     mc_ui_add(MC_UI_ROOT, MC_UI_BUTTON, "+1", &s_plus);
     mc_ui_add(MC_UI_ROOT, MC_UI_BUTTON, "−1", &s_minus);
-    mc_ui_add(MC_UI_ROOT, MC_UI_BUTTON, "Zurücksetzen", &s_reset);
+    mc_ui_add(MC_UI_ROOT, MC_UI_BUTTON, mc_tr("reset"), &s_reset);
     show();
     mc_log("Zähler gestartet");
 
