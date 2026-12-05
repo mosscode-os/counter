@@ -1,30 +1,42 @@
-# Zähler
+# Counter
 
-Die erste Store-App für Mosscode: zählt mit zwei Tasten (+1, −1), setzt auf Null zurück, merkt sich den Stand im eigenen Key/Value-Speicher und meldet jeden Zehner als Mitteilung. Der kleinste Einstieg in eine WebAssembly-App.
+**English** · [Deutsch](README.de.md)
+
+> [!WARNING]
+> **Never tested on real hardware.** Mosscode has so far only run in the desktop simulator and in host tests. The drivers for the M5Stack PaperMono (e-paper, touch, LoRa, NFC, power) have not run on a real device yet; hardware bring-up starts in mid-December 2026. Flashing may fail or leave the device in a state that needs recovery. Use at your own risk.
+
+The first store app for Mosscode: counts with two buttons (+1, −1), resets to zero, remembers the value in its own key/value storage and posts a notification at every multiple of ten. The smallest way into a WebAssembly app.
+
+|  |  |
+| --- | --- |
+| <img src="docs/images/11-zaehler-von-sd.png" width="200" alt="The counter on screen"> | <img src="docs/images/10-store-installiert.png" width="200" alt="Counter marked as installed in the store"> |
+| The app | Installed in the store |
+
+Screenshots from the simulator, German UI.
 
 | | |
 | --- | --- |
 | ID | `org.mosscode.counter` |
-| Version | 1.1.0 (aus `app.json`; Tags `vX.Y.Z`) |
-| Gate-ABI | ab 0.14 |
-| Rechte | `NOTIFY` |
+| Version | 1.1.0 (from `app.json`; tags `vX.Y.Z`) |
+| Gate ABI | from 0.14 |
+| Permissions | `NOTIFY` |
 
-Zeigt: Widgets, Ereignisse, `mc_kv_get/set`, `mc_notify` (Recht `NOTIFY`).
+Shows: widgets, events, `mc_kv_get/set`, `mc_notify` (permission `NOTIFY`).
 
-Sprachen: Deutsch und Englisch (Texte in `assets/strings.txt`, Name und Beschreibung in `app.json` unter `i18n`); die App folgt der Systemsprache.
+Languages: German and English (texts in `assets/strings.txt`, name and description in `app.json` under `i18n`); the app follows the system language.
 
-## Bauen
+## Building
 
-Braucht das [Mosscode-SDK](https://github.com/mosscode-os/sdk) (clang mit dem Ziel `wasm32`, `wasm-ld`) und das Werkzeug `spore` aus dem OS-Repo. Liegen `sdk/` und `mosscode/` neben diesem Repo oder eine Ebene höher (Arbeitsordner mit `apps/<app>`), genügt:
+Needs the [Mosscode SDK](https://github.com/mosscode-os/sdk) (clang targeting `wasm32`, `wasm-ld`) and the `spore` tool from the OS repo. If `sdk/` and `mosscode/` sit next to this repo or one level up (a working folder with `apps/<app>`), this is enough:
 
 ```sh
 ./build.sh            # -> build/org.mosscode.counter-1.1.0.spore
 ```
 
-Sonst das SDK mit `MOSSCODE_SDK=/pfad/zum/sdk` angeben. In den Store kommt die App über den Katalog [mosscode-os/spores](https://github.com/mosscode-os/spores) (`apps/org.mosscode.counter/spore.json`), der sie aus einem festen Commit dieses Repos baut und signiert.
+Otherwise point to the SDK with `MOSSCODE_SDK=/path/to/sdk`. The app reaches the store through the catalog [mosscode-os/spores](https://github.com/mosscode-os/spores) (`apps/org.mosscode.counter/spore.json`), which builds it from a pinned commit of this repo and signs it.
 
-Zum Ausprobieren im Simulator: App entpackt nach `sd/apps/org.mosscode.counter/` legen (`app.json`, `app.wasm`) und in den Einstellungen den Entwicklermodus einschalten, siehe SDK-README.
+To try it in the simulator: put the unpacked app into `sd/apps/org.mosscode.counter/` (`app.json`, `app.wasm`) and switch on developer mode in the settings, see the SDK README.
 
-## Lizenz
+## License
 
-MIT, siehe [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
